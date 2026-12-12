@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <title>PumpInspect — диагностика насосов</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell toolbar">
+      <a class="wordmark" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">PumpInspect</a>
+      <nav aria-label="Разделы проекта">
+        <a href="index.html" aria-current="page">Обзор</a>
+        <a href="viewer.html">3D-осмотр</a>
+        <a href="examples.html">Разметка</a>
+        <a href="/login" id="cabinet" hidden>Кабинет</a>
+      </nav>
+      <span class="mode"><i></i><span id="mode-label">Демостенд</span></span>
+    </div>
+  </header>
+  <main class="shell dashboard">
+    <div class="page-heading">
+      <div>
+        <h1>Диагностика насосов</h1>
+        <p>Интерактивная 3D-сцена и телеметрия четырёх насосов.</p>
+      </div>
+      <fieldset class="pump-select">
+        <legend>Учебный сценарий</legend>
+        <div id="pumps"></div>
+      </fieldset>
+    </div>
+    <div class="workspace">
+      <section class="panel visual" aria-labelledby="visual-title">
+        <header class="panel-heading">
+          <div><h2 id="visual-title">Насосная установка</h2><p id="pump-tag" class="mono">AMS-PS-004</p></div>
+          <a class="link-button" id="open-scene" href="viewer.html?pump=4">Открыть 3D <span aria-hidden="true">↗</span></a>
+        </header>
+        <iframe id="preview" title="Интерактивная 3D-сцена насоса" src="viewer.html?embed=1&amp;pump=4" loading="eager"></iframe>
+        <div class="scene-caption"><span><span class="drag-icon" aria-hidden="true">⤢</span> Вращайте и приближайте модель</span><span>Учебная геометрия</span></div>
+      </section>
+      <section class="panel readings" aria-labelledby="telemetry-title">
+        <header class="panel-heading"><div><h2 id="telemetry-title">Телеметрия</h2><p>Демонстрационные показания</p></div></header>
+        <div role="status" id="scenario-status" class="scenario-status"><span class="status-dot"></span><span id="scenario-title"></span></div>
+        <dl id="metrics" class="metrics"></dl>
+        <div class="chart-heading"><h3>Виброскорость</h3><span class="mono">10 МИН</span></div>
+        <canvas id="chart" role="img"></canvas>
+      </section>
+    </div>
+    <section class="workflow" aria-label="Этапы осмотра">
+      <article><span aria-hidden="true" class="workflow-icon">⌗</span><div><h2>Паспорт насоса</h2><p>QR связывает кадр с выбранным оборудованием.</p></div></article>
+      <article><span aria-hidden="true" class="workflow-icon">◎</span><div><h2>Анализ кадра</h2><p>Модели выделяют подозрительные зоны на снимке.</p></div></article>
+      <article><span aria-hidden="true" class="workflow-icon">✓</span><div><h2>Журнал ремонтов</h2><p>Работник отправляет результат начальнику цеха.</p></div></article>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PumpInspect — 3D-осмотр</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="scene.css">
+  <script type="module" src="scene.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell toolbar">
+      <a class="wordmark" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">PumpInspect</a>
+      <nav aria-label="Разделы проекта"><a href="index.html">Обзор</a><a href="viewer.html" aria-current="page">3D-осмотр</a><a href="examples.html">Разметка</a></nav>
+    </div>
+  </header>
+  <main class="shell scene-page">
+    <div class="page-heading"><div><h1>3D-осмотр</h1><p>Учебная модель насосной установки.</p></div></div>
+    <div class="scene-layout">
+      <section id="stage" class="panel stage" aria-label="3D-модель насосной установки">
+        <p id="scene-status" role="status">Загрузка 3D-модели…</p>
+        <div class="stage-label"><span></span><strong id="stage-tag">AMS-PS-004</strong></div>
+        <div class="view-controls" aria-label="Ракурс">
+          <button type="button" data-view="overview" aria-pressed="true">Общий вид</button>
+          <button type="button" data-view="body" aria-pressed="false">Корпус</button>
+          <button type="button" data-view="gauge" aria-pressed="false">Манометр</button>
+        </div>
+      </section>
+      <aside class="panel scene-aside">
+        <label for="scenario"><strong>Сценарий насоса</strong></label>
+        <select id="scenario"></select>
+        <p id="scenario-summary"></p>
+        <h2>QR оборудования</h2>
+        <img id="qr" width="168" height="168" alt="">
+        <p>Отсканируйте код в мобильном кабинете или выберите насос вручную.</p>
+        <a class="link-button" href="examples.html">Пример разметки ↗</a>
+      </aside>
+    </div>
+    <p class="scene-help">Перетаскивание вращает сцену. Колесо мыши и жест двумя пальцами меняют масштаб.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PumpInspect — пример разметки</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="examples.js"></script>
+  <style>
+    .photo-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    figure { margin: 0; }
+    figure canvas { display: block; width: 100%; height: auto; background: var(--surface); }
+    figcaption { padding: 14px 18px; font-size: 15px; font-weight: 650; }
+    .photo-note { margin-top: 20px; color: var(--muted); }
+    @media (max-width: 650px) { .photo-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="shell toolbar">
+    <a class="wordmark" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">PumpInspect</a>
+    <nav aria-label="Разделы проекта"><a href="index.html">Обзор</a><a href="viewer.html">3D-осмотр</a><a href="examples.html" aria-current="page">Разметка</a></nav>
+  </div></header>
+  <main class="shell dashboard">
+    <div class="page-heading">
+      <div><h1>Разметка коррозии</h1><p>Один и тот же синтетический кадр до и после наложения маски.</p></div>
+    </div>
+    <div class="photo-layout">
+      <figure class="panel"><canvas id="sample" width="720" height="420" role="img" aria-label="Синтетическое изображение коррозии на металле"></canvas><figcaption>Синтетический кадр</figcaption></figure>
+      <figure class="panel"><canvas id="mask" width="720" height="420" role="img" aria-label="Синтетическое изображение с оранжевой маской коррозии"></canvas><figcaption>Кадр с маской</figcaption></figure>
+    </div>
+    <p class="photo-note">В демонстрации маска строится вместе с текстурой. При осмотре реальные кадры обрабатываются на локальном сервере.</p>
+  </main>
+</body>
+</html>

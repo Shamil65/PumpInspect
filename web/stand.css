@@ -1,0 +1,48 @@
+body.stand { background: var(--page); color: var(--text); }
+.stand .page-heading { padding-top: 24px; }
+.stand .page-heading small { display: block; color: var(--mint); }
+.stand main { width: min(940px, calc(100% - 32px)); padding: 18px 0 42px; margin-inline: auto; }
+.stand .topbar { display: block; color: var(--text); padding: 0; }
+.stand .toolbar { min-height: 62px; justify-content: space-between; }
+.stand .toolbar nav { align-self: stretch; }
+.stand .card, .stand #trends, .stand #records article { background: var(--surface); border: 1px solid var(--line); color: var(--text); border-radius: 12px; box-shadow: none; }
+.stand #records article, .stand .cabinet-card { padding: clamp(16px, 4vw, 25px); margin-block: 14px; }
+.stand h1 { font-size: clamp(27px, 5vw, 46px); }
+.stand h2 { font-size: 19px; margin-bottom: 8px; }
+.stand h3 { font-size: 15px; }
+.stand p, .stand small, .stand .metric .label, .stand .metric .state, .stand .spec span, .stand .spec small, .stand .fine { color: var(--muted); }
+.stand a:not(.wordmark):not(nav a), .stand summary { color: var(--mint); }
+.stand button, .stand input:not([type=checkbox]), .stand select, .stand textarea {
+  font: inherit; background: #10191c; color: var(--text); border: 1px solid #46565b; border-radius: 8px; padding: 8px 11px;
+}
+.stand button:hover { background: #293d3d; }
+.stand button.primary, .stand a.action { color: #0e2520; background: var(--mint); border: 1px solid var(--mint); border-radius: 8px; padding: 8px 11px; }
+.stand a.action:not(.wordmark) { color: #0e2520; }
+.stand .metric, .stand .chip, .stand .chips span { background: #142023; border-color: var(--line); color: var(--text); }
+.stand .metric.outside, .stand .metric.stale, .stand .notice { background: #30291f; border-color: #5e4d35; color: var(--attention); }
+.stand .modelRow, .stand .spec, .stand .historyItem { border-color: var(--line); }
+.stand #status { background: #142721; border-color: #324840; }
+.stand #status.error { background: #382727; border-color: #704043; color: #ffc2ba; }
+.stand #cameraPlaceholder { background: radial-gradient(ellipse at top, #31474b, #152427); }
+.stand #plots figure { background: #111a1d; }
+.stand .steps { color: var(--muted); }
+.stand .steps .selected, .stand .toggle { color: var(--mint); }
+.stand .notice, .stand #msg:not(:empty) { color: var(--attention); }
+.stand #msg:not(:empty) { padding: 9px 0; }
+.stand #login { max-width: 470px; margin-inline: auto; }
+.stand #signin { display: grid; gap: 12px; }
+.stand label { display: grid; gap: 5px; }
+.stand .actions label, .stand .toggle { display: inline-flex; align-items: center; }
+.stand .row, .stand #editor { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; }
+.stand #users p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.stand textarea { width: 100%; }
+.stand #records img { display: block; max-width: 100%; max-height: 260px; object-fit: contain; border-radius: 7px; }
+.stand #records details { margin: 10px 0; }
+.stand #serverLamp { white-space: normal; text-align: right; }
+@media (max-width: 540px) {
+  .stand .toolbar { flex-wrap: nowrap; gap: 10px; }
+  .stand .toolbar nav { order: 0; min-height: 0; width: auto; }
+  .stand .card:not(.camera) { padding: 15px; }
+  .stand .camera .view { height: 245px; }
+  .stand button { font-size: 13px; }
+}

@@ -1,0 +1,6 @@
+opencv-python>=4.10,<6
+safetensors>=0.5,<1
+PyYAML>=6,<7
+segmentation-models-pytorch==0.5.0
+transformers==4.57.6
+ultralytics==8.4.211

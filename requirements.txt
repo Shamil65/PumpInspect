@@ -1,0 +1,6 @@
+psycopg[binary]>=3.2,<4
+Pillow>=11,<13
+numpy>=1.26,<3
+zxing-cpp>=2.3,<4
+qrcode[pil]>=8,<9
+cryptography>=44,<51

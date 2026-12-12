@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PumpInspect — журнал ремонтов</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/stand.css">
+  <script defer src="/field.js"></script>
+</head>
+<body class="stand">
+  <header class="topbar"><div class="shell toolbar">
+    <a class="wordmark" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">PumpInspect</a>
+    <nav aria-label="Навигация"><a href="/">Обзор</a><a href="/viewer.html">3D-осмотр</a></nav>
+  </div></header>
+  <main>
+    <div class="page-heading"><h1 id="title">Кабинет осмотра</h1><span id="who"></span></div>
+    <p id="msg" role="status"></p>
+    <section class="card cabinet-card" id="login" hidden>
+      <h2>Вход в систему</h2>
+      <form id="signin">
+        <label>Логин<input name="login" required autocomplete="username"></label>
+        <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="primary">Войти</button>
+      </form>
+    </section>
+    <div id="cab" hidden>
+      <div class="row"><a id="camera" class="action" href="/mobile.html">Открыть камеру</a><button type="button" id="logout">Выйти</button></div>
+      <section id="accounts" class="card cabinet-card" hidden>
+        <h2>Учётные записи</h2>
+        <div id="users"></div>
+        <button type="button" id="newUser">Создать пользователя</button>
+        <form id="editor" hidden>
+          <input name="id" type="hidden">
+          <label>Логин<input name="login" required></label>
+          <label>Роль<select name="role"><option value="worker">Работник</option><option value="brigadir">Начальник цеха</option><option value="admin">Администратор</option></select></label>
+          <label>Новый пароль<input name="password" type="password" autocomplete="new-password"></label>
+          <button>Сохранить</button>
+        </form>
+      </section>
+      <section aria-labelledby="records-title" class="cabinet-card">
+        <h2 id="records-title">История осмотров</h2>
+        <div id="records"></div>
+        <button type="button" id="more" hidden>Ещё записи</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
